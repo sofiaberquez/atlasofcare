@@ -1,0 +1,2 @@
+const submissions = [];
+const poemLines = [];

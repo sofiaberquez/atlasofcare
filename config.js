@@ -1,0 +1,2 @@
+const SUPABASE_URL = 'https://qdomzavvmrdpixafbdlc.supabase.co'
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFkb216YXZ2bXJkcGl4YWZiZGxjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEzNTc3NzQsImV4cCI6MjA5NjkzMzc3NH0.e9RBwV6-OmbPHo_gGGl_0pUAVb6jKFZBMzKtOu2ZYZY'

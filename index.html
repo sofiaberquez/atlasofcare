@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas of Care</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<noscript>
+  <div style="color:#f0ead6; padding:2rem; font-family:Helvetica">
+    The Atlas of Care requires JavaScript to run the interactive globe. 
+    Please enable JavaScript or visit on a different device.
+  </div>
+</noscript>
+
+<div id="p5-canvas"></div>
+
+<div id="ui">
+  <header>
+    <div class="title-block">
+      <h1>Atlas of Care</h1>
+      <p>Living archive · unrecognised labour</p>
+    </div>
+    <div class="counter">
+      <div class="num">8</div>
+      <div class="label">testimonies</div>
+    </div>
+  </header>
+
+  <div class="bottom-bar">
+    <button id="add-btn">+ Add testimony</button>
+    <div class="right-bar">
+      <span class="hint">move away from the centre to read the poem</span>
+      <button class="manifesto-link" id="manifesto-btn">Community Guidelines</button>
+    </div>
+  </div>
+</div>
+
+<!-- Tooltip shown when hovering a globe pin -->
+<div id="pin-tooltip">
+  <div class="t-city" id="tt-city"></div>
+  <div class="t-text" id="tt-text"></div>
+</div>
+
+<!-- ── SUBMISSION MODAL ───────────────────────────────────────────────────── -->
+<div class="overlay" id="sub-modal">
+  <div class="modal">
+    <button class="modal-close" id="sub-close">×</button>
+    <h2>Your testimony</h2>
+    <p class="sub">Write in any language</p>
+
+    <!-- Language field to help me verify octosyllable detection accuracy -->
+    <label class="field-label" for="t-lang">Language of your testimony</label>
+    <input type="text" id="t-lang" placeholder="e.g. English, Spanish, Yoruba, Nahuatl…">
+
+    <!-- Testimony textarea -->
+    <label class="field-label" for="t-text">Your testimony</label>
+    <textarea id="t-text" placeholder="Tell us about a moment of care — given or received. A story, a memory, a description."></textarea>
+
+    <!-- Live word count to show progress toward 20-word minimum and 250-word maximum -->
+    <div class="word-count-row">
+      <span id="word-count-msg" class="word-count-msg">0 words · minimum 20, maximum 250</span>
+    </div>
+
+    <!-- Coordinates block -->
+    <div class="coord-block">
+      <label class="field-label">Coordinates</label>
+      <div class="coord-input-row">
+        <input type="text" id="coord-lat" placeholder="Latitude  e.g. 19.4326">
+        <input type="text" id="coord-lon" placeholder="Longitude  e.g. -99.1332">
+      </div>
+      <p class="coord-hint">
+        Open <a href="https://maps.google.com" target="_blank">Google Maps</a>, right-click anywhere and copy the numbers. Use the coordinates of the place you are writing about — or any place that feels right.
+      </p>
+    </div>
+
+    <!-- Community guidelines consent checkbox -->
+    <div class="consent-block">
+      <label class="consent-label">
+        <input type="checkbox" id="t-consent">
+        <span>I have read and agree to the <button type="button" class="inline-link" id="open-guidelines-from-form">community guidelines</button></span>
+      </label>
+    </div>
+
+    <!-- Honeypot: hidden field invisible to humans, filled by evil bots 🤖
+         If this field has any value on submit, the submission is silently dropped. -->
+    <input type="text" id="hp-field" name="website" autocomplete="off" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-actions">
+      <button class="btn-cancel" id="sub-cancel">Cancel</button>
+      <button class="btn-submit" id="sub-submit">Send testimony</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── COMMUNITY GUIDELINES PANEL ────────────────────────────────────────── -->
+<div class="overlay" id="manifesto-panel">
+  <div class="manifesto-inner">
+    <button class="modal-close" id="manifesto-close">×</button>
+    <h2>Community Guidelines</h2>
+    <p class="eyebrow">Atlas of Care — community and principles</p>
+
+    <p>Welcome to the Atlas of Care. Whether you come heartbroken from other platforms (a diaspora from oppressive features or an exploratory quest for something different) or you have emerged from the offline world looking for a comfortable piece of bits and bytes to rest, you are in the right place.</p>
+
+    <p>This computational platform exists to host testimonies of care from all around the globe, in English or in any other language. The community it fosters is not built from likeness, but from a shared gravitation around care: caring about, taking care of, caregiving, and receiving care. As scholar Joan Tronto has argued, care has been historically relegated to the domestic, the emotional, and the feminine. A conditioning that has left little room for caregiving to be recognized as a force of social reproduction. This Atlas exists to make that recognition possible.</p>
+
+    <p>Rest assured that what you have found is fed only by testimonies of care built from ambivalence, relationality, and slow labor. These are our four founding principles, drawn from Lauren Berlant's theory of living mediation and the feminist server network's call for infrastructures that solidify without calcifying:</p>
+
+    <p><strong>Care:</strong> every testimony is an act of witnessing care, given or received. This is the archive's subject and its method simultaneously.</p>
+    <p><strong>Ambivalence:</strong> we do not ask you to resolve, conclude, or optimise your experience of care. Contradictions are welcome here. The platform is designed to hold irresolution: not everything needs to be seen from close up, and not everything needs to end.</p>
+    <p><strong>Relationality:</strong> this community is held together not because we are alike, but because care connects us across difference. Every language, every coordinate on Earth, every form care takes is part of this commons.</p>
+    <p><strong>Slow labor:</strong> this archive moves at the pace of human attention. There is one moderator, finite storage, no algorithmic moderation, and a 7-day response window. Slowness is a political choice.</p>
+
+    <p><strong>How to explore.</strong> Please feel free to explore this platform as you wish. You can click on the different pins on the spinning globe to read testimonies of care. You can also read the poem that crosses the globe, as long as your cursor is far from the centre of the screen. The poem can only be read when we distance ourselves from a centre that represents the hegemonic order, that which does not recognise the political value of care as a form of social reproduction.</p>
+
+    <p>The poem is built from the testimonies this community has shared, by extracting every octosyllable contained in them. The octosyllable is the metrical foundation of the corrido, a Latin American form of collective memory and resistance, so don't be surprised if you find a rhythm while you read. Don't be surprised either if you find verses in different languages. Every language is welcome here. Care is a language itself.</p>
+
+    <p><strong>How to contribute.</strong> You can submit your own testimony by clicking the submit button at the bottom left. You will be asked for coordinates (to pin your testimony to the globe. Feel free to choose any place that feels right), the language of your testimony, and the testimony itself. A minimum of 20 words and a maximum of 250. These limits exist to foster octosyllables, keep the database manageable, and protect the moderation team. Every boundary here is an act of care for the archive.</p>
+
+    <p><strong>Moderation.</strong> Every testimony is reviewed by a human moderator before publication. Following Nicki Gaskins' framework of Technovernacular Creativity, this platform is built on the conviction that historically marginalised communities are not merely consumers of technology but producers of knowledge. Moderation checks that the testimony speaks from personal experience of care; does not identify third parties without consent; and is consistent with the principles of care, ambivalence, relationality, and slow labor. What will not be published: content that targets, harasses, or identifies individuals; content that uses the language of care to cause harm; bot-generated content; extreme speech or misinformation in any form.</p>
+
+    <p><strong>Your data and your rights.</strong> This platform is built in compliance with UK GDPR principles. We collect only what is necessary: coordinates, language, and testimony. No name, no email, no account, no tracking, no cookies, no third-party analytics. You retain moral ownership of your testimony at all times. To request removal or reach the moderation team, email <a href="mailto:atlas@of.care">atlas@of.care</a>. You will receive a response within 7 days.</p>
+
+    <p>Suggestions about the platform are genuinely welcome. This Atlas is designed to be responsive, not prescriptive. In the spirit of Michael Murtaugh's call for soft filters rather than templates.</p>
+
+    <p><em>Take care.</em></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="sketch.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
